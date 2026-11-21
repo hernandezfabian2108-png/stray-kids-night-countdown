@@ -21,6 +21,6 @@
 - [x] Cafetería con café, tocadiscos, 4 discos Spotify, frase secreta y cierre con Felix.
 
 ## Día 14 (rediseño: librito argollado flotante)
-- [ ] Librito argollado flotante con portada que se abre, pestañas pastel y paso de página animado.
-- [ ] Escritura a mano con 4 tintas, stickers SVG (SKZOO), emojis, photocards ilustradas y sobres holográficos; mover, girar, cambiar tamaño, voltear.
-- [ ] Verificar en computadora y móvil, guardado local y pruebas de reglas.
+- [x] Librito argollado flotante con portada que se abre, pestañas pastel y paso de página animado.
+- [x] Escritura a mano con 4 tintas, stickers SVG (SKZOO), emojis, photocards ilustradas y sobres holográficos; mover, girar, cambiar tamaño, voltear.
+- [x] Verificar en computadora y móvil, guardado local y pruebas de reglas.

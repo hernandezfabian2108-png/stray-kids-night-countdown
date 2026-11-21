@@ -38,4 +38,4 @@ use the editor.
 - Keep day 10 shop state in its experience and product rules in a browser-safe module; pointer events and keyboard arrows share bounded sticker positions for touch and mouse parity.
 - Keep day 11 interaction zones and firework outlines in a browser-safe module, use perfect-freehand for sand strokes, and dispose local beach audio on exit so shared radio playback stays untouched.
 <!-- AGENT-MEMORY:END -->
-- Keep day 14 placement and attachment rules in a browser-safe module; persist the binder on this device and share pointer-based editing across touch and mouse to preserve the calendar's local progress model.
+- Keep day 14 binder rules (pages, inks, sleeves, bounds, validation) in a browser-safe module and its vector art in a separate art module; persist the binder on this device and share pointer gestures across touch and mouse to preserve the calendar's local progress model.
