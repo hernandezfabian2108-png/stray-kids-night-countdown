@@ -13,6 +13,7 @@
 @import "./components/days/hilo.css";
 @import "./components/days/cafe.css";
 @import "./components/days/librito.css";
+@import "./components/days/biblioteca.css";
 
 @custom-variant dark (&:is(.dark *));
 
