@@ -60,11 +60,11 @@ export const SHELVES: Slot[][] = [
 /* ---------------- pages ---------------- */
 
 /** A page holds this many text rows; a wrapped verse uses more than one row, a stanza gap uses part of one. */
-export const ROWS_PER_PAGE = 16;
+export const ROWS_PER_PAGE = 19;
 export const CHARS_PER_ROW = 46;
 export const TITLE_ROWS = 3.4;
 export const STANZA_GAP = 0.6;
-export const SEAL_ROWS = 3.2;
+export const SEAL_ROWS = 3.6;
 
 export type Verse = { text: string; stanzaStart: boolean };
 export type PoemPage = { verses: Verse[]; first: boolean; last: boolean };

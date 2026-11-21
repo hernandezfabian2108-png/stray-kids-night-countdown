@@ -354,7 +354,7 @@
 .bb-half-right::before { left: 0; border-radius: 0 8px 8px 0; }
 .bb-book[data-mode="single"] .bb-half-right::before { left: -2.4%; border-radius: 8px; }
 .bb-ribbon {
-  position: absolute; top: -2%; left: 14%; width: 3.2%; height: 106%; z-index: 2; pointer-events: none;
+  position: absolute; top: -2%; left: 2.5%; width: 3.2%; height: 106%; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, var(--rib), oklch(1 0 0 / 0.3) 50%, var(--rib));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 97%, 0 100%);
   transform-origin: 50% 0; animation: bb-ribbon 5s ease-in-out infinite; box-shadow: 1px 0 2px oklch(0.1 0.02 40 / 0.4);
@@ -391,8 +391,8 @@
 .bb-verses { font-size: 4cqw; line-height: 1.5; font-weight: 500; }
 .bb-verse { margin: 0; padding-left: 1.6em; text-indent: -1.6em; text-wrap: pretty; }
 .bb-verse[data-stanza] { margin-top: 0.9em; }
-.bb-colophon { margin-top: auto; height: 19.2cqw; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1cqw; }
-.bb-seal, .bb-seal-space { width: 15cqw; height: 15cqw; }
+.bb-colophon { margin-top: auto; height: 21.6cqw; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1cqw; }
+.bb-seal, .bb-seal-space { width: 19cqw; height: 19cqw; }
 .bb-seal { filter: drop-shadow(0 1.2cqw 1.2cqw oklch(0.35 0.08 60 / 0.55)); animation: bb-stamp 0.9s 0.35s var(--bb-ease) both; }
 @keyframes bb-stamp {
   0% { opacity: 0; transform: scale(2) rotate(-18deg); }
@@ -401,6 +401,11 @@
 }
 .bb-seal-text { font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; fill: var(--bb-emboss); }
 .bb-flourish-end { width: 30cqw; }
+.bb-colophon[data-alone] { height: auto; flex: 1; justify-content: center; gap: 3cqw; margin-top: 0; }
+.bb-colophon[data-alone] .bb-seal, .bb-colophon[data-alone] .bb-seal-space { width: 30cqw; height: 30cqw; }
+.bb-fin-emblem { width: 22cqw; opacity: 0.85; }
+.bb-fin { font-family: var(--font-script); font-size: 11cqw; line-height: 1; color: var(--bb-cover-vino); }
+.bb-fin-note { font-style: italic; font-size: 4cqw; color: var(--bb-ink-soft); text-align: center; }
 .bb-folio { position: absolute; bottom: 5.4cqw; left: 50%; translate: -50% 0; font-family: "Cinzel", serif; font-size: 3cqw; color: var(--bb-ink-soft); }
 .bb-page-blank { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; opacity: 0.35; }
 .bb-blank-emblem { width: 24cqw; }
@@ -408,25 +413,23 @@
 /* endpaper + ex libris */
 .bb-page-end { background: none; }
 .bb-endpaper {
-  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border-radius: inherit;
+  container-type: inline-size; position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border-radius: inherit;
   background:
-    radial-gradient(circle at 20% 30%, oklch(1 0 0 / 0.18) 0 8%, transparent 9%),
-    radial-gradient(circle at 70% 60%, oklch(1 0 0 / 0.14) 0 10%, transparent 11%),
     repeating-radial-gradient(circle at 30% 40%, transparent 0 6px, oklch(1 0 0 / 0.07) 6px 8px),
     repeating-linear-gradient(120deg, oklch(0.1 0.02 40 / 0.12) 0 3px, transparent 3px 14px),
     linear-gradient(160deg, var(--c), oklch(0.25 0.05 40));
 }
 .bb-exlibris {
-  container-type: inline-size; width: 62%; aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw;
-  padding: 8cqw; text-align: center; color: var(--bb-ink);
+  width: 62cqw; aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.9cqw;
+  padding: 5cqw; text-align: center; color: var(--bb-ink);
   background: radial-gradient(ellipse, var(--bb-parch-1) 55%, var(--bb-parch-2));
-  border: 1.2cqw double var(--bb-gold-3); border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
+  border: 0.9cqw double var(--bb-gold-3); border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
   box-shadow: 0 8px 20px -6px oklch(0.1 0.02 40 / 0.6);
 }
-.bb-exlibris-emblem { width: 34cqw; }
-.bb-exlibris-kicker { font-family: "Cinzel", serif; font-size: 7cqw; letter-spacing: 0.25em; color: var(--bb-ink-soft); }
-.bb-exlibris-text { font-family: var(--font-script); font-size: 10cqw; line-height: 1.15; color: var(--bb-cover-vino); }
-.bb-exlibris-num { font-family: "Cinzel", serif; font-size: 6cqw; letter-spacing: 0.15em; }
+.bb-exlibris-emblem { width: 21cqw; }
+.bb-exlibris-kicker { font-family: "Cinzel", serif; font-size: 4.3cqw; letter-spacing: 0.25em; color: var(--bb-ink-soft); }
+.bb-exlibris-text { font-family: var(--font-script); font-size: 6.4cqw; line-height: 1.15; color: var(--bb-cover-vino); }
+.bb-exlibris-num { font-family: "Cinzel", serif; font-size: 3.7cqw; letter-spacing: 0.15em; }
 
 /* cover */
 .bb-cover-face {

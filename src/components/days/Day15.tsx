@@ -343,7 +343,14 @@ function PageView({ leaf, book, side, stamp }: { leaf: Leaf | undefined; book: B
           ))}
         </div>
         {page.last && (
-          <div className="bb-colophon">
+          <div className="bb-colophon" data-alone={page.verses.length === 0 || undefined}>
+            {page.verses.length === 0 && (
+              <>
+                <Emblem name={book.emblem} className="bb-fin-emblem" />
+                <span className="bb-fin">Fin</span>
+                <span className="bb-fin-note">{book.poem.numeral}. {book.poem.title}</span>
+              </>
+            )}
             {stamp ? <WaxSeal book={book} className="bb-seal" /> : <span className="bb-seal-space" />}
             <Flourish className="bb-flourish bb-flourish-end" />
           </div>
