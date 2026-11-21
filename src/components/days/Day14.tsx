@@ -115,11 +115,15 @@ function Librito({ onClose }: { onClose: () => void }) {
     coverBtn.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, []);
+  // Flush the latest pages when the binder closes; registered only after loading so it never overwrites saved work.
+  useEffect(() => {
+    if (!loaded) return;
     return () => {
-      document.body.style.overflow = prev;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pagesRef.current)); } catch { /* storage full or blocked */ }
     };
-  }, []);
+  }, [loaded]);
   useEffect(() => {
     if (!loaded) return;
     const t = setTimeout(() => {

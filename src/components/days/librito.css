@@ -539,3 +539,20 @@
   .lb-scene *, .lb-scene, .lb-launch { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
   .lb-bokeh, .lb-spark, .lb-rays { display: none; }
 }
+
+/* SKZOO palettes */
+[data-zoo="wolfchan"] { --z-fur: oklch(0.74 0.025 260); --z-inner: oklch(0.85 0.07 355); --z-muzzle: oklch(0.97 0.01 260); }
+[data-zoo="leebit"] { --z-fur: oklch(0.98 0.01 80); --z-inner: oklch(0.86 0.08 355); }
+[data-zoo="dwaekki"] { --z-fur: oklch(0.87 0.06 25); --z-inner: oklch(0.8 0.1 10); --z-accent: oklch(0.76 0.11 10); }
+[data-zoo="jiniret"] { --z-fur: oklch(0.94 0.04 80); --z-inner: oklch(0.85 0.07 355); --z-accent: oklch(0.62 0.06 50); }
+[data-zoo="hanquokka"] { --z-fur: oklch(0.72 0.07 60); --z-inner: oklch(0.62 0.07 50); --z-muzzle: oklch(0.9 0.04 70); }
+[data-zoo="bbokari"] { --z-fur: oklch(0.9 0.14 95); --z-accent: oklch(0.75 0.15 55); }
+[data-zoo="puppym"] { --z-fur: oklch(0.82 0.06 70); --z-accent: oklch(0.56 0.07 50); --z-muzzle: oklch(0.96 0.02 80); }
+[data-zoo="foxiny"] { --z-fur: oklch(0.74 0.15 55); --z-inner: oklch(0.88 0.07 355); --z-accent: oklch(0.38 0.06 40); --z-muzzle: oklch(0.98 0.01 80); }
+
+/* cover faces swap halfway through the swing */
+.lb-cover[data-state="opening"] .lb-cover-art, .lb-cover[data-state="open"] .lb-cover-art { animation: lb-face-out 0.95s linear forwards; }
+.lb-cover[data-state="opening"] .lb-cover-inside, .lb-cover[data-state="open"] .lb-cover-inside { animation: lb-face-in 0.95s linear forwards; }
+.lb-cover-inside { opacity: 0; }
+@keyframes lb-face-out { 0%, 44% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes lb-face-in { 0%, 44% { opacity: 0; } 46%, 100% { opacity: 1; } }
