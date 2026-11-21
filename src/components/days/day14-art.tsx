@@ -275,8 +275,8 @@ function CardFront({ id }: { id: string }) {
       {look.acc === "star" && <path d={starPath(43, 38, 4.6, 2)} fill="url(#lb-g-gold)" />}
       {look.acc === "crown" && <path d="M24 33 L26 25 L30 30 L33 23 L36 30 L40 25 L42 33Z" fill="url(#lb-g-gold)" />}
       {look.acc === "hat" && (<>
-        <path d="M16.5 43 Q19 24 35 21 Q49 18 57 9 Q60 26 50 43Z" fill="var(--lb-heart-2)" />
-        <ellipse cx="33" cy="42.5" rx="18" ry="4.2" fill="var(--lb-white)" /><circle cx="57" cy="9" r="3.6" fill="var(--lb-white)" />
+        <path d="M16.5 43 Q19 26 35 23 Q48 21 55 15 Q59 28 50 43Z" fill="var(--lb-heart-2)" />
+        <ellipse cx="33" cy="42.5" rx="18" ry="4.2" fill="var(--lb-white)" /><circle cx="55" cy="15.5" r="3.4" fill="var(--lb-white)" />
       </>)}
       {/* companion */}
       <svg x="44" y="70" width="19" height="19" viewBox="0 0 100 100" data-zoo={card.zoo}><Die>{zooShapes(card.zoo)}</Die></svg>

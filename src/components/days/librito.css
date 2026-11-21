@@ -350,7 +350,7 @@
 .lb-pc-face[data-card="changbin"] { --pc-hair: oklch(0.24 0.02 280); --pc-outfit: oklch(0.36 0.04 50); background: linear-gradient(165deg, oklch(0.92 0.11 85), oklch(0.72 0.16 45)); }
 .lb-pc-face[data-card="hyunjin"] { --pc-hair: oklch(0.24 0.02 280); --pc-outfit: oklch(0.5 0.09 190); background: linear-gradient(165deg, oklch(0.9 0.08 170), oklch(0.62 0.11 205)); }
 .lb-pc-face[data-card="han"] { --pc-hair: oklch(0.45 0.07 50); --pc-outfit: oklch(0.4 0.08 260); background: linear-gradient(175deg, oklch(0.5 0.13 278), oklch(0.82 0.13 80)); }
-.lb-pc-face[data-card="felix"] { --pc-hair: oklch(0.9 0.1 92); --pc-outfit: oklch(0.45 0.13 300); --pc-freckle: oklch(0.6 0.08 45); background: linear-gradient(165deg, oklch(0.84 0.09 320), oklch(0.6 0.16 300)); }
+.lb-pc-face[data-card="felix"] { --pc-hair: oklch(0.84 0.13 82); --pc-outfit: oklch(0.45 0.13 300); --pc-freckle: oklch(0.6 0.08 45); background: linear-gradient(165deg, oklch(0.84 0.09 320), oklch(0.6 0.16 300)); }
 .lb-pc-face[data-card="seungmin"] { --pc-hair: oklch(0.42 0.06 45); --pc-outfit: oklch(0.7 0.1 240); background: linear-gradient(165deg, oklch(0.92 0.05 230), oklch(0.66 0.12 262)); }
 .lb-pc-face[data-card="in"] { --pc-hair: oklch(0.24 0.02 280); --pc-outfit: oklch(0.52 0.12 155); background: linear-gradient(165deg, oklch(0.78 0.14 15), oklch(0.55 0.2 20)); }
 .lb-pc-blank { background: linear-gradient(160deg, var(--lb-pink-1), var(--lb-lilac-1) 55%, var(--lb-sky-1)); }
