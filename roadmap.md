@@ -20,7 +20,7 @@
 ## Día 13
 - [x] Cafetería con café, tocadiscos, 4 discos Spotify, frase secreta y cierre con Felix.
 
-## Día 14
-- [ ] Crear escritorio, binder y photocards de las dos referencias.
-- [ ] Añadir cinco páginas, fundas, stickers y edición táctil y con teclado.
-- [ ] Verificar colección y conservación local en computadora y móvil.
+## Día 14 (rediseño: librito argollado flotante)
+- [x] Librito argollado flotante con portada que se abre, pestañas pastel y paso de página animado.
+- [x] Escritura a mano con 4 tintas, stickers SVG (SKZOO), emojis, photocards ilustradas y sobres holográficos; mover, girar, cambiar tamaño, voltear.
+- [x] Verificar en computadora y móvil, guardado local y pruebas de reglas.
