@@ -243,6 +243,7 @@
   transition: transform 0.95s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.25s ease, visibility 0s;
 }
 .lb-cover[data-state="closed"]:hover { transform: rotateY(-9deg); }
+.lb-cover:not([data-state="closed"]) { outline: none; }
 .lb-cover[data-state="opening"], .lb-cover[data-state="open"] {
   transform: rotateY(-176deg); opacity: 0; visibility: hidden; pointer-events: none;
   transition: transform 0.95s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.35s ease 0.62s, visibility 0s linear 0.95s;
@@ -253,7 +254,7 @@
   box-shadow: var(--lb-shadow-book), inset 0 0 0 3px oklch(1 0 0 / 0.35), inset -14px 0 24px oklch(0.4 0.1 330 / 0.18);
 }
 .lb-cover-inside {
-  position: absolute; inset: 0; border-radius: inherit; transform: rotateY(180deg); backface-visibility: hidden;
+  position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lb-shadow-book), inset 0 0 0 3px oklch(1 0 0 / 0.4);
   background: radial-gradient(oklch(1 0 0 / 0.5) 1px, transparent 1.5px) 0 0 / 14px 14px, var(--lb-board-inside);
 }
 .lb-cover-quilt { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, oklch(1 0 0 / 0.1) 0 2px, transparent 2px 22px), repeating-linear-gradient(-45deg, oklch(1 0 0 / 0.1) 0 2px, transparent 2px 22px); }
