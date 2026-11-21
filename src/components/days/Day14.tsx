@@ -444,14 +444,14 @@ function Librito({ onClose }: { onClose: () => void }) {
       {isOpen && (
         <>
           <nav className="lb-toolbar" aria-label="Herramientas">
-            <Button ref={firstTool} variant="native" type="button" className="lb-tool" aria-pressed={textMode} title="Escribir" onClick={() => { setTextMode((v) => !v); setTray(null); setSelected(null); }}><Type size={20} /><span>Escribir</span></Button>
-            <Button variant="native" type="button" className="lb-tool" aria-pressed={tray === "cards"} title="Photocards" onClick={() => toggleTray("cards")}><ImageIcon size={20} /><span>Photocards</span></Button>
-            <Button variant="native" type="button" className="lb-tool" aria-pressed={tray === "sleeves"} title="Sobres transparentes" onClick={() => toggleTray("sleeves")}><Layers size={20} /><span>Sobres</span></Button>
-            <Button variant="native" type="button" className="lb-tool" aria-pressed={tray === "stickers"} title="Stickers y emojis" onClick={() => toggleTray("stickers")}><Sticker size={20} /><span>Stickers</span></Button>
+            <Button ref={firstTool} variant="native" type="button" className="lb-tool" aria-pressed={textMode} title="Escribir" aria-label="Escribir" onClick={() => { setTextMode((v) => !v); setTray(null); setSelected(null); }}><Type size={20} /><span>Escribir</span></Button>
+            <Button variant="native" type="button" className="lb-tool" aria-pressed={tray === "cards"} title="Photocards" aria-label="Photocards" onClick={() => toggleTray("cards")}><ImageIcon size={20} /><span>Photocards</span></Button>
+            <Button variant="native" type="button" className="lb-tool" aria-pressed={tray === "sleeves"} title="Sobres transparentes" aria-label="Sobres transparentes" onClick={() => toggleTray("sleeves")}><Layers size={20} /><span>Sobres</span></Button>
+            <Button variant="native" type="button" className="lb-tool" aria-pressed={tray === "stickers"} title="Stickers y emojis" aria-label="Stickers y emojis" onClick={() => toggleTray("stickers")}><Sticker size={20} /><span>Stickers</span></Button>
             <span className="lb-tool-sep" aria-hidden />
-            <Button variant="native" type="button" className="lb-tool" title="Pasar página" onClick={() => goTo((page + 1) % PAGES.length)}><StickyNote size={20} /><span>Pasar hoja</span></Button>
-            <Button variant="native" type="button" className="lb-tool" title="Limpiar esta hoja" disabled={(pages[page] ?? []).length === 0} onClick={() => setConfirm(true)}><Eraser size={20} /><span>Limpiar</span></Button>
-            <Button variant="native" type="button" className="lb-tool" title="Cerrar librito" onClick={closeBook}><BookOpen size={20} /><span>Cerrar</span></Button>
+            <Button variant="native" type="button" className="lb-tool" title="Pasar página" aria-label="Pasar página" onClick={() => goTo((page + 1) % PAGES.length)}><StickyNote size={20} /><span>Pasar hoja</span></Button>
+            <Button variant="native" type="button" className="lb-tool" title="Limpiar esta hoja" aria-label="Limpiar esta hoja" disabled={(pages[page] ?? []).length === 0} onClick={() => setConfirm(true)}><Eraser size={20} /><span>Limpiar</span></Button>
+            <Button variant="native" type="button" className="lb-tool" title="Cerrar librito" aria-label="Cerrar librito" onClick={closeBook}><BookOpen size={20} /><span>Cerrar</span></Button>
           </nav>
 
           <div className="lb-context" role="toolbar" aria-label="Opciones">
