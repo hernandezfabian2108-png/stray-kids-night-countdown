@@ -198,7 +198,7 @@ function Biblioteca({ onClose }: { onClose: () => void }) {
                   if (!b) return null;
                   return (
                     <Spine
-                      key={b.id}
+                      key={`b${b.id}`}
                       book={b}
                       edge={edge}
                       read={progress.read.includes(b.id)}
@@ -211,8 +211,8 @@ function Biblioteca({ onClose }: { onClose: () => void }) {
                     />
                   );
                 }
-                if (slot.prop === "relleno") return <Filler key={si} seed={ri * 7 + si} />;
-                return <div key={si} className="bb-prop" data-prop={slot.prop}><ShelfProp kind={slot.prop} /></div>;
+                if (slot.prop === "relleno") return <Filler key={`s${si}`} seed={ri * 7 + si} />;
+                return <div key={`s${si}`} className="bb-prop" data-prop={slot.prop}><ShelfProp kind={slot.prop} /></div>;
               })}
             </div></div>
           ))}
