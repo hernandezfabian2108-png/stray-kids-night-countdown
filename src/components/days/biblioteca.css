@@ -185,7 +185,7 @@
 .bb-spine-tilt { position: absolute; inset: 0; display: block; transform: rotate(var(--lean)); transform-origin: 50% 100%; transition: transform 0.4s var(--bb-ease); }
 .bb-spine-body {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 3cqh;
-  padding: 7cqh 0 6cqh; overflow: hidden;
+  padding: 7cqh 0 11cqh; overflow: hidden;
   border-radius: 3px 3px 2px 2px;
   background:
     linear-gradient(90deg, oklch(0.1 0.02 40 / 0.45), transparent 22%, oklch(1 0 0 / 0.16) 42%, transparent 60%, oklch(0.1 0.02 40 / 0.5)),
