@@ -228,7 +228,7 @@ function EmblemShape({ name }: { name: EmblemName }) {
     case "luna":
       return (
         <g>
-          <path d="M12 -38 A38 38 0 1 0 12 38 A30 30 0 1 1 12 -38Z" fill="url(#bb-gold)" />
+          <path d="M14 -34 A36 36 0 1 0 14 34 A44 44 0 0 1 14 -34Z" fill="url(#bb-gold)" />
           <path d={sparkle(10)} transform="translate(26 -18)" fill="url(#bb-gold)" />
           <path d={sparkle(6)} transform="translate(36 14)" fill="url(#bb-gold)" />
           <circle cx="-14" cy="-4" r="3" fill="var(--bb-emboss)" opacity="0.4" />
