@@ -1,0 +1,26 @@
+# Code migration
+
+- [x] Copy original pages, daily games, styles, and assets.
+- [x] Verify source tests and all pages on desktop and mobile.
+- [x] Verify retained music providers and report any external limitation.
+
+## Día 10
+- [x] Crear decoración táctil de bolsa y navegación de tres pasillos.
+- [x] Añadir recolección ilimitada, extracción y vista final.
+- [x] Verificar reglas, ratón, teclado y pantalla móvil sin emojis.
+
+## Día 11
+- [x] Crear playa nocturna y dibujo libre en arena con limpieza.
+- [x] Añadir fuegos clásicos y formas Stray Kids, reflejos y sonido ambiental.
+- [x] Verificar ratón, teclado, pantalla táctil y ausencia de emojis.
+
+## Día 12
+- [x] Mapa de Colombia con hilo rojo Bogotá-Cali, carta y vibración.
+
+## Día 13
+- [x] Cafetería con café, tocadiscos, 4 discos Spotify, frase secreta y cierre con Felix.
+
+## Día 14
+- [ ] Crear escritorio, binder y photocards de las dos referencias.
+- [ ] Añadir cinco páginas, fundas, stickers y edición táctil y con teclado.
+- [ ] Verificar colección y conservación local en computadora y móvil.
