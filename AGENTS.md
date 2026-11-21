@@ -39,3 +39,4 @@ use the editor.
 - Keep day 11 interaction zones and firework outlines in a browser-safe module, use perfect-freehand for sand strokes, and dispose local beach audio on exit so shared radio playback stays untouched.
 <!-- AGENT-MEMORY:END -->
 - Keep day 14 binder rules (pages, inks, sleeves, bounds, validation) in a browser-safe module and its vector art in a separate art module; persist the binder on this device and share pointer gestures across touch and mouse to preserve the calendar's local progress model.
+- Keep day 15 poem text in a generated data module separate from the library rules (books, shelves, pagination, progress) and from its vector art; pagination is row-budgeted and page type scales with page width so every verse fits on any screen.

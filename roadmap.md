@@ -24,3 +24,8 @@
 - [x] Librito argollado flotante con portada que se abre, pestañas pastel y paso de página animado.
 - [x] Escritura a mano con 4 tintas, stickers SVG (SKZOO), emojis, photocards ilustradas y sobres holográficos; mover, girar, cambiar tamaño, voltear.
 - [x] Verificar en computadora y móvil, guardado local y pruebas de reglas.
+
+## Día 15 (biblioteca de La Bella y la Bestia)
+- [x] Extraer los 16 poemas de "Arte al arte" completos, con estrofas, sin números de página.
+- [x] Biblioteca SVG con estantes, ventanales, luz dorada, candelabros, escalera y 16 libros únicos.
+- [x] Libro que vuela, se abre, pasa páginas (flechas, clic, deslizar), sello de leído y contador discreto.
