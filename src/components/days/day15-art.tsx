@@ -578,7 +578,7 @@ export function LibraryBackdrop({ ladderRight, onLadder }: { ladderRight: boolea
         const a = Math.PI * (1 - i / 8);
         return <circle key={i} cx={800 + Math.cos(a) * 292} cy={300 - Math.sin(a) * 196} r="6" fill="url(#bb-gold)" />;
       })}
-      <g className="bb-rosewindow" transform="translate(800 218)">
+      <g className="bb-rosewindow" transform="translate(800 196) scale(0.9)">
         <circle r="112" fill="var(--bb-wood-0)" />
         <circle r="102" fill="url(#bb-window)" />
         {ROSE_PETALS.map((a, i) => (
@@ -624,7 +624,7 @@ export function LightBeams() {
     <svg className="bb-beams" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden>
       <polygon className="bb-beam" points="190,170 330,170 900,1000 560,1000" fill="url(#bb-beam)" />
       <polygon className="bb-beam bb-beam-2" points="1270,170 1410,170 1040,1000 700,1000" fill="url(#bb-beam)" />
-      <polygon className="bb-beam bb-beam-3" points="750,200 850,200 960,1000 640,1000" fill="url(#bb-beam)" />
+      <polygon className="bb-beam bb-beam-3" points="760,200 840,200 900,1000 700,1000" fill="url(#bb-beam)" />
       {MOTES.map((m, i) => (
         <circle key={i} className="bb-mote" cx={m.x} cy={m.y} r={m.r} style={{ animationDelay: `${-m.d}s`, animationDuration: `${m.s}s` }} />
       ))}

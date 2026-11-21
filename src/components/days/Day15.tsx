@@ -142,6 +142,7 @@ function Biblioteca({ onClose }: { onClose: () => void }) {
       const t = window.setTimeout(() => setReader((r) => (r ? { ...r, phase: "fly-out" } : r)), COVER_MS);
       return () => window.clearTimeout(t);
     }
+    return undefined;
   }, [reader]);
 
   // A poem counts as read once its last page is in view.
@@ -189,7 +190,7 @@ function Biblioteca({ onClose }: { onClose: () => void }) {
         </div>
         <div className="bb-case">
           {SHELVES.map((row, ri) => (
-            <div key={ri} className="bb-shelf">
+            <div key={ri} className="bb-shelf"><div className="bb-shelf-row">
               {row.map((slot, si) => {
                 const edge = si <= 1 ? "start" : si >= row.length - 2 ? "end" : "mid";
                 if ("book" in slot) {
@@ -213,7 +214,7 @@ function Biblioteca({ onClose }: { onClose: () => void }) {
                 if (slot.prop === "relleno") return <Filler key={si} seed={ri * 7 + si} />;
                 return <div key={si} className="bb-prop" data-prop={slot.prop}><ShelfProp kind={slot.prop} /></div>;
               })}
-            </div>
+            </div></div>
           ))}
         </div>
       </div>

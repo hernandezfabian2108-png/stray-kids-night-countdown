@@ -95,10 +95,10 @@
 .bb-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .bb-backdrop, .bb-beams { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bb-beams { pointer-events: none; z-index: 3; mix-blend-mode: screen; }
-.bb-beam { animation: bb-beam 9s ease-in-out infinite; }
+.bb-beam { animation: bb-beam 9s ease-in-out infinite; filter: blur(14px); }
 .bb-beam-2 { animation-delay: -3s; }
-.bb-beam-3 { animation-delay: -6s; opacity: 0.6; }
-@keyframes bb-beam { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.95; } }
+.bb-beam-3 { animation-delay: -6s; }
+@keyframes bb-beam { 0%, 100% { opacity: 0.32; } 50% { opacity: 0.6; } }
 .bb-mote { fill: var(--bb-mote); transform-box: fill-box; animation: bb-mote 11s ease-in-out infinite; }
 @keyframes bb-mote {
   0% { transform: translate(0, 0); opacity: 0; }
@@ -130,7 +130,7 @@
 .bb-case-wrap {
   --case-w: min(94vw, calc(76svh * 0.92), 780px);
   position: absolute; left: 50%; bottom: 2.5svh; z-index: 2;
-  width: var(--case-w); height: min(78svh, calc(var(--case-w) * 1.75));
+  width: var(--case-w); height: min(72svh, calc(var(--case-w) * 1.75));
   translate: -50% 0; display: flex; flex-direction: column;
   filter: drop-shadow(0 30px 40px oklch(0.1 0.03 40 / 0.7));
 }
@@ -155,18 +155,19 @@
   border-image: linear-gradient(90deg, var(--bb-wood-1), var(--bb-wood-3) 40%, var(--bb-wood-2)) 1;
   box-shadow: inset 0 0 0 2px oklch(0.8 0.13 82 / 0.5), inset 0 30px 40px -20px oklch(0.1 0.03 40 / 0.8);
 }
-.bb-shelf {
-  container-type: size; position: relative; min-height: 0;
+.bb-shelf { container-type: size; position: relative; min-height: 0; }
+.bb-shelf-row {
+  position: absolute; inset: 0;
   display: flex; align-items: flex-end; justify-content: center; gap: 1.5cqh;
   padding: 7cqh 2.4cqh 11cqh;
 }
-.bb-shelf::after {
+.bb-shelf-row::after {
   content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: 11cqh;
   background: linear-gradient(180deg, var(--bb-wood-hi) 0 4%, var(--bb-wood-3) 8%, var(--bb-wood-2) 60%, var(--bb-wood-0));
   box-shadow: 0 8px 14px -6px oklch(0.1 0.03 40 / 0.9);
   z-index: 2; pointer-events: none;
 }
-.bb-shelf::before {
+.bb-shelf-row::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: 11cqh; height: 30cqh;
   background: radial-gradient(60% 100% at 50% 100%, oklch(0.85 0.13 80 / 0.12), transparent);
   pointer-events: none;
