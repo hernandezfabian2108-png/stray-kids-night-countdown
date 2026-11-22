@@ -127,7 +127,7 @@
   opacity: calc(1 - var(--dim) * 0.55);
   will-change: transform; transition: opacity 0.4s;
 }
-.g-item[data-hidden="true"] .g-float { opacity: 0; }
+.g-item[data-hidden="true"] .g-float, .g-item[data-hidden="true"] .g-plaque { opacity: 0; }
 .g-item:focus-visible { outline: none; }
 .g-item:focus-visible .g-plaque { outline: 2px solid var(--g-gold-hi); outline-offset: 4px; }
 
@@ -261,7 +261,7 @@
 .g-focus[data-closing="true"] { animation: g-focus-out 0.32s ease both; }
 @keyframes g-focus-in { from { opacity: 0.6; } }
 @keyframes g-focus-out { to { opacity: 0; } }
-.g-focus-backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, oklch(0.14 0.03 70 / 0.88), oklch(0.05 0.01 260 / 0.97)); backdrop-filter: blur(10px); }
+.g-focus-backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, oklch(0.14 0.03 70 / 0.94), oklch(0.05 0.01 260 / 0.98)); backdrop-filter: blur(10px); }
 .g-focus-close { position: absolute; top: max(16px, env(safe-area-inset-top)); right: clamp(14px, 3vw, 28px); z-index: 3; }
 .g-focus-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; z-index: 1; pointer-events: none; }
 .g-focus-stage {
