@@ -207,28 +207,46 @@ function createEngine(cv: HTMLCanvasElement, root: HTMLElement, onComplete: () =
   const rand = (a: number, b: number) => a + Math.random() * (b - a);
   const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)]!;
 
+  // Smooth regional hue: nearby strokes share a colour family, so the sky forms distinct violet, blue and pink clouds.
+  const regionTone = (x: number, y: number, jitter: number) => {
+    const u = x / Math.max(W, 1), v = y / Math.max(H, 1);
+    const f = Math.sin(u * 5.1 + v * 1.7) + Math.cos(v * 4.3 - u * 2.2) + Math.sin((u + v) * 2.6);
+    const i = Math.floor(((f + 3) / 6) * nebTones.length + jitter);
+    return nebTones[((i % nebTones.length) + nebTones.length) % nebTones.length]!;
+  };
+
   function nebulaStamp(x: number, y: number) {
     const R = BRUSH * Math.min(W, H) * NEB_SCALE;
     const nx = x * NEB_SCALE, ny = y * NEB_SCALE;
     nctx.globalCompositeOperation = "source-over";
     for (let k = 0; k < 2; k++) {
-      const r = R * rand(0.9, 1.7);
-      const ox = nx + rand(-R, R) * 0.6, oy = ny + rand(-R, R) * 0.6;
+      const r = R * rand(0.9, 1.8);
+      const ox = nx + rand(-R, R) * 0.7, oy = ny + rand(-R, R) * 0.7;
       const g = nctx.createRadialGradient(ox, oy, 0, ox, oy, r);
-      const tone = pick(nebTones);
-      g.addColorStop(0, col(tone, 0.13));
-      g.addColorStop(0.5, col(tone, 0.06));
+      const tone = regionTone(x, y, k === 0 ? 0 : rand(-0.6, 0.6));
+      g.addColorStop(0, col(tone, 0.085));
+      g.addColorStop(0.55, col(tone, 0.035));
       g.addColorStop(1, col(tone, 0));
       nctx.fillStyle = g;
       nctx.fillRect(ox - r, oy - r, r * 2, r * 2);
     }
-    // Bright filaments: small additive cores give the clouds depth.
+    // Dark dust lanes keep depth so the clouds never turn into a flat wash.
+    if (Math.random() < 0.35) {
+      const r = R * rand(0.3, 0.7);
+      const dx = nx + rand(-R, R), dy = ny + rand(-R, R);
+      const g = nctx.createRadialGradient(dx, dy, 0, dx, dy, r);
+      g.addColorStop(0, col(space, 0.09));
+      g.addColorStop(1, col(space, 0));
+      nctx.fillStyle = g;
+      nctx.fillRect(dx - r, dy - r, r * 2, r * 2);
+    }
+    // Bright filaments: small additive cores give the clouds glow.
     nctx.globalCompositeOperation = "lighter";
-    const r2 = R * rand(0.25, 0.5);
+    const r2 = R * rand(0.2, 0.45);
     const cx = nx + rand(-R, R) * 0.5, cy = ny + rand(-R, R) * 0.5;
     const g2 = nctx.createRadialGradient(cx, cy, 0, cx, cy, r2);
-    const t2 = pick(nebTones);
-    g2.addColorStop(0, col(t2, 0.07));
+    const t2 = regionTone(x, y, rand(-1, 1));
+    g2.addColorStop(0, col(t2, 0.045));
     g2.addColorStop(1, col(t2, 0));
     nctx.fillStyle = g2;
     nctx.fillRect(cx - r2, cy - r2, r2 * 2, r2 * 2);
@@ -301,7 +319,7 @@ function createEngine(cv: HTMLCanvasElement, root: HTMLElement, onComplete: () =
       const s = 1.04 + Math.sin(t * 0.13) * 0.02;
       const ox = Math.sin(t * 0.07) * 18 - (W * (s - 1)) / 2, oy = Math.cos(t * 0.09) * 14 - (H * (s - 1)) / 2;
       ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.28 + glow * 0.35;
+      ctx.globalAlpha = 0.16 + glow * 0.22;
       ctx.drawImage(neb, ox, oy, W * s, H * s);
       ctx.globalAlpha = 1;
     }
@@ -310,7 +328,7 @@ function createEngine(cv: HTMLCanvasElement, root: HTMLElement, onComplete: () =
     ctx.globalCompositeOperation = "lighter";
     ctx.lineWidth = 0.8;
     for (const l of links) {
-      const a = Math.min(1, (now - l.born) / 1400) * (0.32 + glow * 0.4);
+      const a = Math.min(1, (now - l.born) / 1400) * (0.26 + glow * 0.2);
       ctx.strokeStyle = col(starTones[0]!, a);
       ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y); ctx.stroke();
     }
@@ -354,7 +372,7 @@ function createEngine(cv: HTMLCanvasElement, root: HTMLElement, onComplete: () =
     if (glow > 0.01) {
       ctx.globalCompositeOperation = "lighter";
       const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-      g.addColorStop(0, col(nebTones[2]!, 0.22 * glow)); g.addColorStop(1, col(nebTones[0]!, 0));
+      g.addColorStop(0, col(nebTones[2]!, 0.12 * glow)); g.addColorStop(1, col(nebTones[0]!, 0));
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     ctx.globalCompositeOperation = "source-over";
