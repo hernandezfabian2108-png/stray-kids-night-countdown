@@ -33,3 +33,7 @@
 ## Día 16 (llena el vacío)
 - [x] Pantalla oscura con misión, nebulosas moradas, azules y rosas, estrellas en movimiento y constelaciones al pasar el dedo o el cursor.
 - [x] Detección invisible de cobertura (70%), brillo final y carta.
+
+## Día 17 (galería Arte al arte)
+- [x] Galería oscura con 8 obras maestras en marcos dorados flotantes, vista de cada obra con "La Esencia de la Obra" y "El Reflejo en Ti".
+- [x] Marco blanco final con partículas y mensaje definitivo; la radio no se toca.
