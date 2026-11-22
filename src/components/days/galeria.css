@@ -95,7 +95,7 @@
 /* HUD */
 .g-hud { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; padding: max(16px, env(safe-area-inset-top)) clamp(14px, 3vw, 28px) 0; pointer-events: none; }
 .g-hud > * { pointer-events: auto; }
-.g-hud-title { display: flex; flex-direction: column; gap: 2px; animation: g-fade-in 1s 0.8s both; }
+.g-hud-title { display: flex; flex-direction: column; gap: 2px; animation: g-text-in 1s 0.8s both; }
 .g-hud-kicker { font-family: var(--g-museum); font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--g-gold); }
 .g-hud-name { font-style: italic; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--g-ink); }
 .g-icon-btn {
@@ -256,7 +256,6 @@
 }
 @keyframes g-pulse { 50% { opacity: 0.55; } }
 @keyframes g-fade-in { from { opacity: 0; translate: -50% 8px; } }
-.g-hud-title { translate: 0 0; }
 
 /* ---------- focus view ---------- */
 .g-focus { position: absolute; inset: 0; z-index: 10; animation: g-focus-in 0.5s ease both; }
