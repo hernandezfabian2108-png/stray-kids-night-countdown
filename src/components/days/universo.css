@@ -1,0 +1,112 @@
+/* ===================== Día 16 · Llena el vacío ===================== */
+:root {
+  /* Canvas tones are stored as bare "L C H" so the drawing code can add its own alpha. */
+  --u-space: 0.07 0.02 285;
+  --u-violet: 0.5 0.22 300;
+  --u-blue: 0.5 0.18 262;
+  --u-pink: 0.68 0.2 350;
+  --u-magenta: 0.55 0.24 328;
+  --u-indigo: 0.38 0.17 280;
+  --u-star: 0.98 0.02 280;
+  --u-star-pink: 0.9 0.08 350;
+  --u-star-blue: 0.9 0.07 240;
+  --u-star-gold: 0.94 0.08 85;
+
+  --u-bg: oklch(var(--u-space));
+  --u-text: oklch(0.96 0.02 300);
+  --u-text-soft: oklch(0.8 0.05 300);
+  --u-glow: oklch(0.75 0.17 320);
+  --u-line: oklch(0.85 0.08 300 / 0.35);
+  --u-glass: oklch(0.16 0.05 290 / 0.55);
+  --u-grad: linear-gradient(120deg, oklch(var(--u-violet)), oklch(var(--u-pink)) 50%, oklch(var(--u-blue)));
+}
+
+/* launcher on the day page */
+.u-launch {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 168px; height: 168px; border-radius: 999px; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, oklch(var(--u-indigo)), var(--u-bg) 70%);
+  color: var(--u-text);
+  box-shadow: 0 0 0 1px var(--u-line), 0 0 50px -8px var(--u-glow), inset 0 0 30px oklch(var(--u-violet) / 0.4);
+  transition: scale 0.3s; animation: u-breathe 5s ease-in-out infinite;
+}
+.u-launch:hover { scale: 1.05; }
+.u-launch:focus-visible { outline: 2px solid var(--u-text); outline-offset: 6px; }
+.u-launch-icon { width: 42px; height: 42px; }
+.u-launch-label { font-family: var(--font-book); font-style: italic; font-size: 1.05rem; }
+@keyframes u-breathe { 50% { box-shadow: 0 0 0 1px var(--u-line), 0 0 80px -4px var(--u-glow), inset 0 0 40px oklch(var(--u-pink) / 0.45); } }
+
+/* scene */
+.u-scene { overflow: hidden; background: var(--u-bg); color: var(--u-text); font-family: var(--font-book); user-select: none; }
+.u-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: filter 3s ease; }
+.u-scene[data-phase="intro"] .u-canvas { cursor: default; }
+.u-scene[data-phase="finale"] .u-canvas, .u-scene[data-phase="letter"] .u-canvas { filter: brightness(1.35) saturate(1.25); }
+.u-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, oklch(var(--u-space) / 0.75)); }
+
+.u-hud { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: max(14px, env(safe-area-inset-top)) 16px 0; pointer-events: none; }
+.u-hud > * { pointer-events: auto; }
+.u-icon-btn, .u-chip {
+  display: inline-grid; place-items: center; height: 42px; border-radius: 999px; cursor: pointer;
+  color: var(--u-text); background: var(--u-glass); border: 1px solid var(--u-line); backdrop-filter: blur(8px);
+  transition: background 0.25s, scale 0.2s;
+}
+.u-icon-btn { width: 42px; }
+.u-chip { padding: 0 16px; font-style: italic; font-size: 15px; }
+.u-icon-btn:hover, .u-chip:hover { background: oklch(0.28 0.08 300 / 0.7); scale: 1.04; }
+.u-icon-btn:focus-visible, .u-chip:focus-visible, .u-start:focus-visible { outline: 2px solid var(--u-text); outline-offset: 3px; }
+
+/* mission intro */
+.u-intro {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center; animation: u-rise 1.6s ease both;
+}
+.u-seed { width: 6px; height: 6px; border-radius: 999px; background: var(--u-text); margin-bottom: 18px; box-shadow: 0 0 18px 6px var(--u-glow); animation: u-seed 3s ease-in-out infinite; }
+@keyframes u-seed { 50% { scale: 1.8; box-shadow: 0 0 34px 12px var(--u-glow); } }
+.u-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--u-text-soft); font-family: var(--font-sans); }
+.u-mission {
+  margin: 0; max-width: 14ch; font-size: clamp(2.1rem, 7vw, 4.2rem); line-height: 1.05; font-weight: 500; font-style: italic;
+  background: var(--u-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 24px oklch(var(--u-magenta) / 0.45)); text-wrap: balance;
+}
+.u-sub { margin: 0; max-width: 34ch; font-size: clamp(1rem, 2.4vw, 1.2rem); color: var(--u-text-soft); line-height: 1.45; }
+.u-start {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 26px; border-radius: 999px; cursor: pointer;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: var(--u-text);
+  background: var(--u-grad); box-shadow: 0 0 30px -6px var(--u-glow), inset 0 0 0 1px oklch(1 0 0 / 0.25);
+  transition: scale 0.2s, box-shadow 0.3s;
+}
+.u-start:hover { scale: 1.04; box-shadow: 0 0 44px -4px var(--u-glow), inset 0 0 0 1px oklch(1 0 0 / 0.35); }
+.u-start-soft { background: var(--u-glass); box-shadow: inset 0 0 0 1px var(--u-line); }
+@keyframes u-rise { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+.u-whisper {
+  position: absolute; left: 50%; bottom: max(28px, 6svh); translate: -50% 0; z-index: 2; margin: 0; width: max-content; max-width: 90vw;
+  font-style: italic; font-size: 17px; color: var(--u-text-soft); pointer-events: none; text-align: center;
+  animation: u-rise 1.2s ease both, u-pulse 3.2s 1.2s ease-in-out infinite;
+}
+@keyframes u-pulse { 50% { opacity: 0.45; } }
+
+/* final letter */
+.u-letter-wrap { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at center, oklch(var(--u-space) / 0.2), oklch(var(--u-space) / 0.6)); animation: u-fade 1.2s ease both; }
+@keyframes u-fade { from { opacity: 0; } }
+.u-letter {
+  position: relative; width: min(560px, 100%); padding: clamp(28px, 6vw, 48px) clamp(22px, 6vw, 52px) clamp(24px, 5vw, 36px);
+  border-radius: 28px; text-align: center; color: var(--u-text);
+  background: linear-gradient(160deg, oklch(0.2 0.07 295 / 0.78), oklch(0.13 0.05 280 / 0.85));
+  border: 1px solid oklch(0.85 0.1 320 / 0.45); backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.06) inset, 0 0 80px -10px var(--u-glow), 0 40px 80px -30px oklch(0.05 0.02 280 / 0.9);
+  animation: u-unfold 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.u-letter::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--u-grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.8; pointer-events: none; }
+@keyframes u-unfold { 0% { opacity: 0; transform: perspective(900px) rotateX(55deg) scale(0.8); filter: blur(10px); } 100% { opacity: 1; transform: none; filter: none; } }
+.u-letter-stars { width: 180px; color: oklch(var(--u-star-gold)); margin: 0 auto 8px; display: block; }
+.u-node { animation: u-node 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes u-node { 50% { opacity: 0.4; transform: scale(0.6); } }
+.u-letter-kicker { margin: 0 0 14px; font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.38em; text-transform: uppercase; color: var(--u-text-soft); }
+.u-letter-text { margin: 0; font-size: clamp(1.45rem, 4.6vw, 2.1rem); line-height: 1.35; font-style: italic; font-weight: 500; text-wrap: balance; }
+.u-word { display: inline-block; white-space: pre; animation: u-word 0.9s ease both; }
+@keyframes u-word { from { opacity: 0; translate: 0 8px; filter: blur(6px); text-shadow: 0 0 20px var(--u-glow); } }
+.u-letter-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .u-scene *, .u-launch { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
