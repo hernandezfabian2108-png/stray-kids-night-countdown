@@ -220,6 +220,7 @@ function Galeria({ onClose }: { onClose: () => void }) {
       </div>
       <canvas ref={dust} className="g-dust" aria-hidden />
 
+      <div className="contents" inert={overlayOpen.current}>
       <header className="g-hud">
         <div className="g-hud-title">
           <span className="g-hud-kicker">Sala de las obras maestras</span>
@@ -289,6 +290,7 @@ function Galeria({ onClose }: { onClose: () => void }) {
         <Button variant="native" type="button" className="g-icon-btn" aria-label="Obra siguiente" disabled={active === STOPS - 1} onClick={() => goTo(active + 1)}><ChevronRight size={22} /></Button>
       </footer>
       {!moved && <p className="g-hint">Desliza o usa las flechas para recorrer la galería. Toca una obra para contemplarla.</p>}
+      </div>
 
       {focus && <FocusView key="focus" focus={focus} onNav={navFocus} onClose={() => setFocus(null)} />}
       {reveal && <Revelation from={reveal} onClose={() => setReveal(null)} />}
