@@ -196,8 +196,7 @@
 /* canvas weave and varnish */
 .g-canvas::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, oklch(0 0 0 / 0.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, oklch(1 0 0 / 0.04) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at 30% 20%, oklch(1 0 0 / 0.1), transparent 55%);
+  background: radial-gradient(ellipse at 30% 20%, oklch(1 0 0 / 0.1), transparent 55%);
 }
 .g-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
@@ -331,7 +330,7 @@
 }
 @keyframes g-bloom { to { clip-path: circle(150vmax at var(--ox) var(--oy)); } }
 .g-reveal[data-closing="true"] { animation: g-focus-out 0.7s ease forwards; }
-.g-reveal-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; opacity: 0; animation: g-fade-plain 1.2s 1.2s forwards; }
+.g-reveal-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; animation: g-fade-plain 1.2s 1.2s forwards; }
 @keyframes g-fade-plain { to { opacity: 1; } }
 .g-reveal-body { position: relative; z-index: 1; width: min(760px, 88vw); text-align: center; display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 3svh, 28px); }
 .g-reveal-kicker { font-family: var(--g-museum); font-size: 0.78rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--g-gold-deep); opacity: 0; animation: g-word-in 1s 1.2s forwards; }
@@ -352,3 +351,7 @@
   .g-float, .g-launch-frame, .g-moulding::after, .g-white-sheen, .g-frame-white, .g-white-canvas, .g-hint { animation: none; }
   .g-item { transition: none; }
 }
+
+/* while a work or the final message is open, the corridor chrome steps back */
+.g-hud-title, .g-nav, .g-hint { transition: opacity 0.35s; }
+.g-scene[data-overlay="on"] .g-hud-title, .g-scene[data-overlay="on"] .g-nav, .g-scene[data-overlay="on"] .g-hint { opacity: 0; }
