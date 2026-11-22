@@ -22,9 +22,8 @@ export const createGrid = (cols = GRID_COLS, rows = GRID_ROWS): Grid => ({ cols,
  */
 export function paint(grid: Grid, x: number, y: number, aspect: number, strength = 0.35): void {
   const { cols, rows, cells } = grid;
-  const shorter = Math.min(aspect, 1);
-  const rx = (BRUSH * (aspect >= 1 ? 1 / aspect : 1)) / Math.max(shorter, 1e-6) * shorter;
-  const ry = BRUSH * (aspect >= 1 ? 1 : aspect);
+  const rx = aspect >= 1 ? BRUSH / aspect : BRUSH;
+  const ry = aspect >= 1 ? BRUSH : BRUSH * aspect;
   const c0 = Math.max(0, Math.floor((x - rx) * cols));
   const c1 = Math.min(cols - 1, Math.floor((x + rx) * cols));
   const r0 = Math.max(0, Math.floor((y - ry) * rows));
