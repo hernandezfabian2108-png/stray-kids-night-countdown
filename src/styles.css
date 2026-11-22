@@ -15,6 +15,7 @@
 @import "./components/days/librito.css";
 @import "./components/days/biblioteca.css";
 @import "./components/days/universo.css";
+@import "./components/days/galeria.css";
 
 @custom-variant dark (&:is(.dark *));
 
