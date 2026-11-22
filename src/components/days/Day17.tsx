@@ -536,6 +536,7 @@ function runParticles(cv: HTMLCanvasElement, mode: Mode): () => void {
     .map((v) => css.getPropertyValue(v).trim() || "0.95 0.03 85");
   let w = 0, h = 0, dpr = 1, raf = 0, last = performance.now();
   let ps: P[] = [];
+  const glow = mode === "halo" ? 0.08 : 0.16;
 
   const target = () => {
     const area = w * h;
@@ -597,8 +598,8 @@ function runParticles(cv: HTMLCanvasElement, mode: Mode): () => void {
       if (mode === "dust") { const dx = (p.x - w / 2) / (w * 0.2); a *= 0.25 + 0.75 * Math.exp(-dx * dx); }
       if (a <= 0.01) continue;
       const tone = tones[p.c] ?? tones[0];
-      ctx.fillStyle = `oklch(${tone} / ${(a * 0.18).toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `oklch(${tone} / ${(a * glow).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = `oklch(${tone} / ${(a * 0.9).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       if (p.star) {

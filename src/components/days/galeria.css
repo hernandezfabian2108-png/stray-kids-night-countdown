@@ -146,9 +146,6 @@
 .g-float { position: relative; display: block; animation: g-bob 7s var(--delay, 0s) ease-in-out infinite; transition: opacity 0.25s; }
 @keyframes g-bob { 0%, 100% { translate: 0 0; rotate: -0.35deg; } 50% { translate: 0 -10px; rotate: 0.35deg; } }
 
-@supports (-webkit-box-reflect: below 0) {
-  .g-track .g-frame { -webkit-box-reflect: below 18px linear-gradient(transparent 72%, oklch(1 0 0 / 0.14)); }
-}
 
 /* ---------- ornate frame ---------- */
 .g-frame { --fw: clamp(12px, 2.3vmin, 22px); position: relative; display: block; filter: drop-shadow(0 26px 30px oklch(0 0 0 / 0.65)); }
