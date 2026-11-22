@@ -40,3 +40,4 @@ use the editor.
 <!-- AGENT-MEMORY:END -->
 - Keep day 14 binder rules (pages, inks, sleeves, bounds, validation) in a browser-safe module and its vector art in a separate art module; persist the binder on this device and share pointer gestures across touch and mouse to preserve the calendar's local progress model.
 - Keep day 15 poem text in a generated data module separate from the library rules (books, shelves, pagination, progress) and from its vector art; pagination is row-budgeted and page type scales with page width so every verse fits on any screen.
+- Keep day 16 coverage rules (grid, brush, threshold, copy) in a browser-safe module and the canvas engine inside its effect, reading canvas colours from CSS tokens, so the finale logic stays testable and the drawing never runs during SSR.

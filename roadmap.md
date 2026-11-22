@@ -29,3 +29,7 @@
 - [x] Extraer los 16 poemas de "Arte al arte" completos, con estrofas, sin números de página.
 - [x] Biblioteca SVG con estantes, ventanales, luz dorada, candelabros, escalera y 16 libros únicos.
 - [x] Libro que vuela, se abre, pasa páginas (flechas, clic, deslizar), sello de leído y contador discreto.
+
+## Día 16 (llena el vacío)
+- [x] Pantalla oscura con misión, nebulosas moradas, azules y rosas, estrellas en movimiento y constelaciones al pasar el dedo o el cursor.
+- [x] Detección invisible de cobertura (70%), brillo final y carta.
