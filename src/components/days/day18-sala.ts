@@ -147,3 +147,13 @@ export function overviewDistance(fovDeg: number, aspect: number): number {
   }
   return Math.max(halfH / (t * 0.78), halfW / (t * aspect * 0.94));
 }
+
+export type HallPhase = "intro" | "overview" | "focus" | "letter";
+
+/** Shared between the page shell and the 3D scene; written by input handlers, read every frame. */
+export type HallRig = {
+  phase: HallPhase;
+  focus: BodyId | null;
+  /** pointer drag accumulated since the last frame, in CSS pixels */
+  drag: { dx: number; dy: number };
+};
