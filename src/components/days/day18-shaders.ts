@@ -48,11 +48,11 @@ void main(){
   float big = fbm(p * 0.9 + vec3(0.0, uTime * 0.03, uTime * 0.02));
   float gran = fbm(p * 3.2 + big * 1.4 - vec3(uTime * 0.07));
   float cells = 1.0 - abs(snoise(p * 7.0 + uTime * 0.12));
-  float heat = clamp(0.55 + big * 0.55 + gran * 0.35 + cells * 0.12, 0.0, 1.0);
+  float heat = clamp(0.6 + big * 0.38 + gran * 0.3 + cells * 0.1, 0.0, 1.0);
   vec3 col = mix(uCool, uMid, smoothstep(0.15, 0.6, heat));
   col = mix(col, uHot, smoothstep(0.6, 0.98, heat));
-  float spot = smoothstep(0.42, 0.56, snoise(vObj * 2.1 + vec3(7.0, uTime * 0.01, 1.0))) * uSpots;
-  col *= 1.0 - spot * 0.65;
+  float spot = smoothstep(0.62, 0.7, snoise(vObj * 4.2 + vec3(7.0, uTime * 0.01, 1.0))) * uSpots;
+  col = mix(col, uCool * 0.55, spot * 0.75);
   float mu = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
   col *= 0.48 + 0.52 * sqrt(mu);
   col += uHot * pow(1.0 - mu, 3.0) * 0.5;
@@ -113,15 +113,16 @@ void main(){
   float bands = sin(b * 38.0) * 0.5 + 0.5;
   float fine = sin(b * 110.0 + 1.3) * 0.5 + 0.5;
   vec3 cream = vec3(0.93, 0.85, 0.66);
-  vec3 tan = vec3(0.78, 0.62, 0.40);
+  vec3 sand = vec3(0.78, 0.62, 0.40);
   vec3 gold = vec3(0.86, 0.72, 0.46);
-  vec3 col = mix(tan, cream, bands);
+  vec3 col = mix(sand, cream, bands);
   col = mix(col, gold, fine * 0.25);
   col = mix(col, vec3(0.62, 0.66, 0.70), smoothstep(0.78, 0.95, abs(lat)) * 0.6);
   vec3 L = normalize(uSun - vW);
   float diff = clamp(dot(normalize(vN), L), 0.0, 1.0);
   float rim = pow(1.0 - clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), 2.5);
-  vec3 lit = col * (0.06 + diff * 1.05) + vec3(1.0, 0.85, 0.6) * rim * diff * 0.35;
+  float fill = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
+  vec3 lit = col * (0.1 + diff * 1.0 + fill * 0.32) + vec3(1.0, 0.85, 0.6) * rim * (diff + 0.15) * 0.35;
   gl_FragColor = vec4(lit, 1.0);
 }`;
 
@@ -136,7 +137,7 @@ ${NOISE}
 void main(){
   float r = length(vLocal);
   float t = (r - uInner) / (uOuter - uInner);
-  float dens = 0.55 + 0.25 * sin(t * 90.0) + 0.2 * sin(t * 37.0 + 1.0) + 0.15 * snoise(vec3(t * 60.0, 0.0, 0.0));
+  float dens = 0.62 + 0.1 * sin(t * 90.0) + 0.14 * sin(t * 37.0 + 1.0) + 0.12 * snoise(vec3(t * 48.0, 0.0, 0.0));
   dens *= smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(0.93, 1.0, t));
   dens *= 1.0 - smoothstep(0.6, 0.63, t) * (1.0 - smoothstep(0.67, 0.7, t)) * 0.92; // Cassini division
   dens *= mix(0.55, 1.0, smoothstep(0.08, 0.3, t));
@@ -147,7 +148,7 @@ void main(){
   float b = dot(oc, L);
   float d2 = dot(oc, oc) - b * b;
   float shadow = (b > 0.0 && d2 < uPlanetR * uPlanetR) ? 0.12 : 1.0;
-  gl_FragColor = vec4(col * (0.25 + 0.85 * shadow), clamp(dens, 0.0, 1.0) * 0.92);
+  gl_FragColor = vec4(col * (0.3 + 0.8 * shadow), clamp(dens, 0.0, 1.0) * 0.82);
 }`;
 
 export const DISK_VERT = /* glsl */ `
@@ -193,13 +194,13 @@ void main(){
   if (d < 1.0) discard;
   vec2 dir = normalize(vP);
   float side = dot(dir, normalize(uUp));
-  float photon = exp(-pow((d - 1.06) * 26.0, 2.0)) * 1.3;
+  float photon = exp(-pow((d - 1.05) * 34.0, 2.0)) * 0.55 + exp(-(d - 1.0) * 9.0) * 0.18;
   float arcW = 0.36;
   float arc = exp(-pow((d - 1.45) / arcW, 2.0));
   float n = fbm(vec3(atan(dir.y, dir.x) * 2.0 + uTime * 0.6, d * 3.0, uTime * 0.1)) * 0.5 + 0.5;
   float top = smoothstep(-0.2, 0.9, side);
   float bottom = smoothstep(-0.2, 0.9, -side) * 0.45;
-  vec3 col = vec3(1.0, 0.7, 0.35) * arc * (top + bottom) * (0.5 + n * 0.8) + vec3(1.0, 0.9, 0.75) * photon;
+  vec3 col = vec3(1.0, 0.7, 0.35) * arc * (top + bottom) * (0.5 + n * 0.8) + vec3(1.0, 0.78, 0.5) * photon;
   col += vec3(0.6, 0.35, 0.2) * exp(-(d - 1.0) * 1.6) * 0.18;
   float edge = 1.0 - smoothstep(0.8, 1.0, length(vP));
   gl_FragColor = vec4(col * edge * uGlow, 1.0);

@@ -327,7 +327,7 @@ function Saturn({ live, sun }: { live: MutableRefObject<Live>; sun: THREE.Vector
 
 const SIR_R = 0.85;
 function Sirius({ live }: { live: MutableRefObject<Live> }) {
-  const surface = useMemo(() => starUniforms([0.97, 0.99, 1], [0.7, 0.83, 1], [0.42, 0.58, 1], 3, 0), []);
+  const surface = useMemo(() => starUniforms([0.98, 0.99, 1], [0.8, 0.88, 1], [0.6, 0.72, 1], 3.6, 0), []);
   const corona = useMemo(() => coronaUniforms([0.42, 0.6, 1], [0.9, 0.95, 1], 4, 0.6, 1), []);
   const bGlow = useMemo(() => coronaUniforms([0.7, 0.8, 1], [1, 1, 1], 7, 0.3, 0.5), []);
   const orbit = useRef<THREE.Group>(null);
@@ -371,7 +371,7 @@ function Pulsar({ live }: { live: MutableRefObject<Live> }) {
   const beam = useMemo(() => ({ uHeight: { value: BEAM_H }, uColor: { value: new THREE.Color(0.62, 0.8, 1) }, uGlow: { value: 1 } }), []);
   const nebula = useMemo(() => ({
     uTime: { value: 0 }, uA: { value: new THREE.Color(0.08, 0.42, 0.55) }, uB: { value: new THREE.Color(0.95, 0.42, 0.16) },
-    uSeed: { value: 3.7 }, uAlpha: { value: 0.5 },
+    uSeed: { value: 3.7 }, uAlpha: { value: 0.36 },
   }), []);
   const spinner = useRef<THREE.Group>(null);
   const magnet = useRef<THREE.Group>(null);
@@ -396,7 +396,7 @@ function Pulsar({ live }: { live: MutableRefObject<Live> }) {
     glow.uIntensity.value = (0.85 + pulse * 2.6) * g;
     surface.uGlow.value = (1 + pulse * 0.5) * g;
     beam.uGlow.value = g;
-    nebula.uAlpha.value = 0.5 * g;
+    nebula.uAlpha.value = 0.36 * g;
   });
 
   return (
