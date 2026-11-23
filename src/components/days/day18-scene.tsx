@@ -257,6 +257,7 @@ function Sun({ live }: { live: MutableRefObject<Live> }) {
     return out;
   }, []);
   const arcUniforms = useMemo(() => arcs.map((a) => ({ uTime: { value: 0 }, uPhase: { value: a.phase } })), [arcs]);
+  const arcItems = useMemo(() => arcs.map((a, i) => ({ curve: a.curve, u: arcUniforms[i] ?? { uTime: { value: 0 }, uPhase: { value: 0 } } })), [arcs, arcUniforms]);
   const body = useRef<THREE.Group>(null);
 
   useFrame(({ clock }, delta) => {
@@ -276,10 +277,10 @@ function Sun({ live }: { live: MutableRefObject<Live> }) {
           <sphereGeometry args={[SUN_R, 96, 64]} />
           <shaderMaterial uniforms={surface} vertexShader={SPHERE_VERT} fragmentShader={STAR_FRAG} />
         </mesh>
-        {arcs.map((a, i) => (
+        {arcItems.map((a, i) => (
           <mesh key={i}>
             <tubeGeometry args={[a.curve, 40, 0.045 + (i % 2) * 0.02, 8, false]} />
-            <shaderMaterial uniforms={arcUniforms[i]} vertexShader={UV_VERT} fragmentShader={PROMINENCE_FRAG} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+            <shaderMaterial uniforms={a.u} vertexShader={UV_VERT} fragmentShader={PROMINENCE_FRAG} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
           </mesh>
         ))}
       </group>

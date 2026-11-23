@@ -27,9 +27,9 @@ export function Day18() {
 }
 
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
+  override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  render() {
+  override render() {
     if (this.state.failed) return <p className="a-loading">Este navegador no pudo encender la sala en 3D. Prueba abrirla en otro navegador o dispositivo.</p>;
     return this.props.children;
   }
