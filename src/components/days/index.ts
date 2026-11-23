@@ -16,6 +16,7 @@ import { Day14 } from "./Day14";
 import { Day15 } from "./Day15";
 import { Day16 } from "./Day16";
 import { Day17 } from "./Day17";
+import { Day18 } from "./Day18";
 
 /** What appears behind each door, by day number. Days without an entry show only their sticker. */
 export const DAY_CONTENT: Partial<Record<number, ComponentType>> = {
@@ -36,4 +37,5 @@ export const DAY_CONTENT: Partial<Record<number, ComponentType>> = {
   15: Day15,
   16: Day16,
   17: Day17,
+  18: Day18,
 };
