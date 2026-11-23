@@ -257,7 +257,7 @@ function Sun({ live }: { live: MutableRefObject<Live> }) {
     return out;
   }, []);
   const arcUniforms = useMemo(() => arcs.map((a) => ({ uTime: { value: 0 }, uPhase: { value: a.phase } })), [arcs]);
-  const body = useRef<THREE.Mesh>(null);
+  const body = useRef<THREE.Group>(null);
 
   useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime;
@@ -271,7 +271,7 @@ function Sun({ live }: { live: MutableRefObject<Live> }) {
 
   return (
     <>
-      <group ref={body as unknown as React.RefObject<THREE.Group>}>
+      <group ref={body}>
         <mesh>
           <sphereGeometry args={[SUN_R, 96, 64]} />
           <shaderMaterial uniforms={surface} vertexShader={SPHERE_VERT} fragmentShader={STAR_FRAG} />
