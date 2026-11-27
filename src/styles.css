@@ -17,6 +17,7 @@
 @import "./components/days/universo.css";
 @import "./components/days/galeria.css";
 @import "./components/days/astronomia.css";
+@import "./components/days/luciernagas.css";
 
 @custom-variant dark (&:is(.dark *));
 
