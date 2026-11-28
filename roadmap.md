@@ -37,3 +37,9 @@
 ## Día 17 (galería Arte al arte)
 - [x] Galería oscura con 8 obras maestras en marcos dorados flotantes, vista de cada obra con "La Esencia de la Obra" y "El Reflejo en Ti".
 - [x] Marco blanco final con partículas y mensaje definitivo; la radio no se toca.
+
+## Día 24 (cierre navideño)
+- [ ] Crear árbol nocturno frondoso con cajas de cartón y decoración libre mediante ratón, toque o clic.
+- [ ] Añadir luces, esferas, estrellas, lazos y cintas con colocación, brillo y guardado local.
+- [ ] Unir las dos partes de la carta en un libro de papel antiguo con paginación automática y navegación fluida.
+- [ ] Registrar el día, probar reglas y verificar el recorrido completo en escritorio y móvil sin emojis ni música añadida.
