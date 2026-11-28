@@ -114,20 +114,22 @@ export function parseProgress(raw: string | null): TreeProgress {
     const data: unknown = raw ? JSON.parse(raw) : null;
     if (!data || typeof data !== "object") return emptyProgress();
     const record = data as Record<string, unknown>;
-    if (!Array.isArray(record.ornaments)) return emptyProgress();
+    if (!Array.isArray(record["ornaments"])) return emptyProgress();
     const ornaments: PlacedDecoration[] = [];
-    for (const value of record.ornaments.slice(0, MAX_ORNAMENTS)) {
+    for (const value of record["ornaments"].slice(0, MAX_ORNAMENTS)) {
       if (!value || typeof value !== "object") continue;
       const item = value as Record<string, unknown>;
-      if (typeof item.id !== "string" || !isKind(item.kind) || !isTone(item.tone) || typeof item.x !== "number" || typeof item.y !== "number") continue;
-      const p = clampToTree(item.x, item.y);
+      if (typeof item["id"] !== "string" || !isKind(item["kind"]) || !isTone(item["tone"]) || typeof item["x"] !== "number" || typeof item["y"] !== "number") continue;
+      const p = clampToTree(item["x"], item["y"]);
+      const scale = item["scale"];
+      const rotation = item["rotation"];
       ornaments.push({
-        id: item.id.slice(0, 80), kind: item.kind, tone: item.tone, x: p.x, y: p.y,
-        scale: clamp(typeof item.scale === "number" && Number.isFinite(item.scale) ? item.scale : 1, 0.7, 1.4),
-        rotation: clamp(typeof item.rotation === "number" && Number.isFinite(item.rotation) ? item.rotation : 0, -30, 30),
+        id: item["id"].slice(0, 80), kind: item["kind"], tone: item["tone"], x: p.x, y: p.y,
+        scale: clamp(typeof scale === "number" && Number.isFinite(scale) ? scale : 1, 0.7, 1.4),
+        rotation: clamp(typeof rotation === "number" && Number.isFinite(rotation) ? rotation : 0, -30, 30),
       });
     }
-    return { ornaments, letterOpened: record.letterOpened === true };
+    return { ornaments, letterOpened: record["letterOpened"] === true };
   } catch {
     return emptyProgress();
   }
