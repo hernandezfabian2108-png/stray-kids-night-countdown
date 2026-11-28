@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, type PointerEvent as RPointerEvent } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import { clampToTree, treeHalfWidth, type DecorationOption, type PlacedDecoration, type Tone } from "./day24-navidad";
 
 export type TreeHandle = { placeFromClient: (option: DecorationOption, x: number, y: number) => boolean; focus: () => void };
@@ -8,12 +8,18 @@ type Props = {
   armed: DecorationOption | null;
   selectedId: string | null;
   dragging: boolean;
+  radiant: boolean;
   onPlace: (option: DecorationOption, x: number, y: number) => void;
   onMove: (id: string, x: number, y: number) => void;
   onSelect: (id: string | null) => void;
 };
 
-type Engine = { burst: (x: number, y: number, tone: Tone) => void; hover: (x: number, y: number, active: boolean) => void; dispose: () => void };
+type Engine = {
+  burst: (x: number, y: number, tone: Tone) => void;
+  hover: (x: number, y: number, active: boolean) => void;
+  sync: (items: readonly PlacedDecoration[], selected: string | null, isDragging: boolean, isRadiant: boolean) => void;
+  dispose: () => void;
+};
 type Burst = { x: number; y: number; vx: number; vy: number; age: number; tone: Tone; size: number };
 
 const TONES: Tone[] = ["vino", "oro", "rosa", "hielo", "marfil", "verde", "miel"];
@@ -64,6 +70,9 @@ export const TreeCanvas = forwardRef<TreeHandle, Props>(function TreeCanvas(prop
   }, []);
 
   useEffect(() => { engine.current?.hover(0, 0, false); }, [props.armed]);
+  useEffect(() => {
+    engine.current?.sync(props.ornaments, props.selectedId, props.dragging, props.radiant);
+  }, [props.ornaments, props.selectedId, props.dragging, props.radiant]);
 
   const hit = (clientX: number, clientY: number): PlacedDecoration | null => {
     const cv = canvas.current;
@@ -108,7 +117,7 @@ export const TreeCanvas = forwardRef<TreeHandle, Props>(function TreeCanvas(prop
       if (place(latest.current.armed, e.clientX, e.clientY)) latest.current.onSelect(null);
     } else if (!hit(e.clientX, e.clientY)) latest.current.onSelect(null);
   };
-  const onKey = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
+  const onKey = (e: RKeyboardEvent<HTMLCanvasElement>) => {
     const { armed, ornaments, selectedId, onPlace, onMove, onSelect } = latest.current;
     if ((e.key === "Enter" || e.key === " ") && armed) {
       e.preventDefault();
@@ -308,12 +317,6 @@ function createTreeEngine(cv: HTMLCanvasElement, geometry: { current: Geometry }
     raf = requestAnimationFrame(frame);
   };
 
-  // Keep React state out of the frame loop; these fields are synchronized by the small polling bridge below.
-  const sync = () => {
-    const parent = cv as HTMLCanvasElement & { __nvSync?: () => void };
-    parent.__nvSync?.();
-  };
-  void sync;
   raf = requestAnimationFrame(frame);
 
   return {
@@ -324,10 +327,9 @@ function createTreeEngine(cv: HTMLCanvasElement, geometry: { current: Geometry }
       }
     },
     hover(x, y, active) { pointer.x = x; pointer.y = y; pointer.active = active; },
+    sync(items, selected, isDragging, isRadiant) {
+      ornaments = items; selectedId = selected; dragging = isDragging; radiant = isRadiant;
+    },
     dispose() { cancelAnimationFrame(raf); ro.disconnect(); },
   };
-
-  // This unreachable block is replaced by the component synchronization effect below.
-  function unused() { ornaments = []; selectedId = null; dragging = false; radiant = false; }
-  void unused;
 }
