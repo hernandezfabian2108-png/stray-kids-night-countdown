@@ -12,6 +12,7 @@ type Props = {
   onPlace: (option: DecorationOption, x: number, y: number) => void;
   onMove: (id: string, x: number, y: number) => void;
   onSelect: (id: string | null) => void;
+  onRemove: (id: string) => void;
 };
 
 type Engine = {
@@ -118,7 +119,7 @@ export const TreeCanvas = forwardRef<TreeHandle, Props>(function TreeCanvas(prop
     } else if (!hit(e.clientX, e.clientY)) latest.current.onSelect(null);
   };
   const onKey = (e: RKeyboardEvent<HTMLCanvasElement>) => {
-    const { armed, ornaments, selectedId, onPlace, onMove, onSelect } = latest.current;
+    const { armed, ornaments, selectedId, onPlace, onMove, onRemove } = latest.current;
     if ((e.key === "Enter" || e.key === " ") && armed) {
       e.preventDefault();
       const index = ornaments.length;
@@ -128,7 +129,7 @@ export const TreeCanvas = forwardRef<TreeHandle, Props>(function TreeCanvas(prop
       engine.current?.burst(p.x, p.y, armed.tone);
     } else if (selectedId && (e.key === "Delete" || e.key === "Backspace")) {
       e.preventDefault();
-      onSelect(`remove:${selectedId}`);
+      onRemove(selectedId);
     } else if (selectedId && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
       e.preventDefault();
       const d = ornaments.find((item) => item.id === selectedId);
